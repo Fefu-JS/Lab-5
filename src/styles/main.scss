@@ -83,7 +83,11 @@ footer {
     }
 
     article {
-        grid-template-columns: 1fr;
-        grid-template-rows: repeat(3,1fr);
+        height: auto;
+        row-gap: 20px;
+        grid-template-columns: minmax(0, 1fr);
+        section {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        }
     }
 }

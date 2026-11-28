@@ -1,3 +1,5 @@
+include ../components/data.pug
+include ../components/mixin.pug
 doctype html
 html(lang="ru")
 head
@@ -6,7 +8,13 @@ meta(name="viewport", content="width=device-width, initial-scale=1.0")
 title Лабораторная работа, препроцессоры
 body
   header
+    h2= title
   nav
+    +createMenu(dictMenu, 'Главная')
   div.images
+    each pict in listImages
+      img(src= require("../images/" + pict))
   article
+    +createSections(listSections)
   footer
+    h4 &copy; Норин Илья Евгеньевич Б9124-09.03.04

@@ -11,3 +11,11 @@ mixin createSections(listSections)
             h3= item.header
             img(src= require("../images/" + item.image))
             p #{item.text} #[a(href="#") &hellip;]
+
+mixin createMenuBuild(menu, active)
+    -var count = 0
+    each value, key in menu
+        if (count === 1) 
+            a.active(href= "building.html")= active
+        a(href= value)= key
+        -count = count+1
